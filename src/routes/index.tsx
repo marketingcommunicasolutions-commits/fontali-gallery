@@ -34,6 +34,55 @@ function ElephantSilhouette({ className, opacity = 0.08 }: { className?: string;
   );
 }
 
+function CustomCursor() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const ring = document.createElement("div");
+    ring.className = "fontali-cursor";
+    const dot = document.createElement("div");
+    dot.className = "fontali-cursor-dot";
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+
+    let rx = -100, ry = -100, dx = -100, dy = -100, tx = -100, ty = -100;
+    let raf = 0;
+    const move = (e: MouseEvent) => {
+      tx = e.clientX; ty = e.clientY;
+      dot.style.transform = `translate(${tx}px, ${ty}px) translate(-50%,-50%)`;
+    };
+    const loop = () => {
+      rx += (tx - rx) * 0.18;
+      ry += (ty - ry) * 0.18;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    const over = (e: Event) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('a, button, [data-cursor="hover"]')) ring.classList.add("is-hover");
+    };
+    const out = (e: Event) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('a, button, [data-cursor="hover"]')) ring.classList.remove("is-hover");
+    };
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseover", over);
+    document.addEventListener("mouseout", out);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseover", over);
+      document.removeEventListener("mouseout", out);
+      ring.remove();
+      dot.remove();
+    };
+  }, []);
+  return null;
+}
+
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
   { label: "Photography", href: "#work" },
