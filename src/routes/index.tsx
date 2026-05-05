@@ -198,6 +198,24 @@ function Index() {
           >
             Ali
           </div>
+
+          {/* Floating placeholders */}
+          <div className="float-a absolute top-[12%] right-[10%] w-32 h-40 bg-card-2 border border-border-gold overflow-hidden hidden md:flex items-end p-3" data-cursor="hover">
+            <div>
+              <div className="font-mono-dm text-[8px] uppercase tracking-[0.2em] text-accent">Frame 01</div>
+              <div className="font-display text-[13px] text-foreground/80">Minneriya</div>
+            </div>
+            <span className="absolute inset-0 flex items-center justify-center font-display font-light text-foreground/[0.06]" style={{ fontSize: "90px" }}>A</span>
+          </div>
+          <div className="float-b absolute bottom-[18%] left-[8%] w-36 h-24 bg-card-2 border border-border overflow-hidden hidden md:flex items-end p-3" data-cursor="hover">
+            <div>
+              <div className="font-mono-dm text-[8px] uppercase tracking-[0.2em] text-accent">Type Study</div>
+              <div className="font-display italic text-[13px] text-foreground/80">Serif</div>
+            </div>
+          </div>
+          <div className="float-c absolute top-[40%] left-[12%] w-20 h-20 rounded-full border border-border-gold bg-card-2/60 hidden md:flex items-center justify-center" data-cursor="hover">
+            <span className="font-display italic text-accent text-[28px]">t</span>
+          </div>
         </div>
 
         {/* Scroll indicator */}
